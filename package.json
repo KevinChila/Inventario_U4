@@ -1,0 +1,31 @@
+{
+  "name": "inventario-spa-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n API,SPA -c cyan,green \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "test": "npm run test -w frontend",
+    "build": "npm run build -w frontend",
+    "start": "npm start -w backend",
+    "preview": "npm run preview -w frontend",
+    "check:db": "node scripts/check-db.cjs",
+    "test:integration": "node scripts/integration.cjs",
+    "setup": "node scripts/setup.cjs",
+    "db:local": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-mongo.ps1",
+    "test:browser": "node scripts/browser-check.cjs",
+    "test:production": "node scripts/production-check.cjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "playwright": "^1.65.1"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}
