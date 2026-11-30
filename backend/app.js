@@ -83,8 +83,8 @@ app.use('/',authRoutes);
 app.use('/productos',auth,productRoutes);
 const frontend=path.join(__dirname,'../frontend/dist');
 app.use(express.static(frontend));
-app.get('/',(req,res)=>require('node:fs').existsSync(path.join(frontend,'index.html'))?res.sendFile(path.join(frontend,'index.html')):res.redirect('/login'));
-app.get(['/dashboard','/productos-spa','/productos-spa/{*path}','/cuenta','/acceso','/registro'],(req,res)=>res.sendFile(path.join(frontend,'index.html')));
+app.get('/',(req,res)=>require('node:fs').existsSync(path.join(frontend,'index.html'))?res.sendFile('index.html',{root:frontend}):res.redirect('/login'));
+app.get(['/dashboard','/productos-spa','/productos-spa/{*path}','/cuenta','/acceso','/registro'],(req,res)=>res.sendFile('index.html',{root:frontend}));
 io.use((socket,next)=>sessionMiddleware(socket.request,{},()=>{
   if(socket.request.session?.user){ socket.user={email:socket.request.session.user.email}; return next(); }
   try { const raw=socket.handshake.auth?.token; if(raw){socket.user=verifyToken(raw);return next();} } catch {}
